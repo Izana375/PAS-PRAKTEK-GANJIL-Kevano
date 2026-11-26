@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101d35">
+  <meta name="description" content="SPORTIFY - Court Booking Management System">
+  <title>SPORTIFY — Court Booking Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page="dashboard" aria-label="SPORTIFY dashboard">
+        <span class="brand-mark">S</span><span>SPORT<span class="brand-accent">IFY</span><small>COURT MANAGEMENT</small></span>
+      </a>
+      <div class="side-label">MENU UTAMA</div>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <button class="nav-link active" data-page="dashboard"><span class="nav-icon">▦</span>Dashboard</button>
+        <button class="nav-link" data-page="courts"><span class="nav-icon">▣</span>Lapangan</button>
+        <button class="nav-link" data-page="booking"><span class="nav-icon">＋</span>Booking Lapangan</button>
+        <button class="nav-link" data-page="schedule"><span class="nav-icon">▦</span>Jadwal Lapangan</button>
+        <button class="nav-link" data-page="bookings"><span class="nav-icon">☷</span>Daftar Booking</button>
+        <button class="nav-link" data-page="transactions"><span class="nav-icon">↗</span>Transaksi</button>
+        <button class="nav-link" data-page="statistics"><span class="nav-icon">▥</span>Statistik</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">✦</div><strong>Butuh bantuan?</strong><p>Kelola jadwal dan booking dengan mudah.</p><button data-page="booking" class="help-link">Buat booking <span>→</span></button></div>
+        <div class="profile"><div class="avatar">A</div><div><strong>Admin SPORTIFY</strong><small>Pengelola</small></div><span class="online-dot"></span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Buka menu">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><b>/</b><strong id="pageTitle">Dashboard</strong></div>
+        <div class="top-actions"><span class="today-label" id="todayLabel"></span><button class="icon-button" id="topCreate" title="Buat booking">＋</button><div class="top-avatar">A</div></div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="welcome-row"><div><div class="eyebrow">OVERVIEW</div><h1>Dashboard</h1><p class="muted">Pantau aktivitas dan performa pemesanan lapangan.</p></div><button class="btn btn-primary" data-page="booking">＋ Booking Baru</button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Total Booking</span><span class="stat-icon blue">▣</span></div><strong id="statTotal">0</strong><small class="stat-note">Seluruh data pemesanan</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Booking Aktif</span><span class="stat-icon green">◷</span></div><strong id="statActive">0</strong><small class="stat-note">Menunggu atau dikonfirmasi</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Menunggu Pembayaran</span><span class="stat-icon orange">⌛</span></div><strong id="statPending">0</strong><small class="stat-note">Perlu tindak lanjut</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Total Pendapatan</span><span class="stat-icon purple">↗</span></div><strong id="statRevenue">Rp0</strong><small class="stat-note">Dari transaksi lunas</small></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel chart-panel"><div class="panel-heading"><div><h2>Ringkasan Booking</h2><p class="muted">Distribusi status seluruh pemesanan</p></div><span class="soft-tag">REAL-TIME</span></div><div class="chart-area" id="bookingChart"><div class="empty-chart">Belum ada data booking untuk ditampilkan.</div></div><div class="chart-legend"><span><i class="legend-dot dot-blue"></i>Aktif</span><span><i class="legend-dot dot-green"></i>Selesai</span><span><i class="legend-dot dot-red"></i>Dibatalkan</span></div></article>
+          <article class="panel quick-panel"><div class="panel-heading"><div><h2>Akses Cepat</h2><p class="muted">Pintasan pengelolaan</p></div></div><button class="quick-action" data-page="booking"><span class="quick-icon">＋</span><span><b>Buat booking baru</b><small>Pesan lapangan untuk pelanggan</small></span><i>→</i></button><button class="quick-action" data-page="schedule"><span class="quick-icon lime">▦</span><span><b>Lihat jadwal</b><small>Periksa slot lapangan</small></span><i>→</i></button><button class="quick-action" data-page="transactions"><span class="quick-icon violet">↗</span><span><b>Kelola pembayaran</b><small>Periksa status transaksi</small></span><i>→</i></button></article>
+        </div>
+        <article class="panel"><div class="panel-heading"><div><h2>Booking Terbaru</h2><p class="muted">Aktivitas pemesanan terakhir</p></div><button class="text-button" data-page="bookings">Lihat semua →</button></div><div class="table-wrap"><table><thead><tr><th>ID BOOKING</th><th>PEMESAN</th><th>LAPANGAN</th><th>TANGGAL & JAM</th><th>TOTAL</th><th>STATUS</th></tr></thead><tbody id="recentBookings"></tbody></table></div></article>
+      </section>
+
+      <section class="page" id="page-courts">
+        <div class="welcome-row"><div><div class="eyebrow">OUR FACILITIES</div><h1>Daftar Lapangan</h1><p class="muted">Pilih fasilitas olahraga yang sesuai kebutuhan.</p></div></div>
+        <div class="filter-bar"><div class="filter-tabs" id="courtTabs"><button class="filter-tab selected" data-kind="all">Semua</button><button class="filter-tab" data-kind="Futsal">Futsal</button><button class="filter-tab" data-kind="Badminton">Badminton</button></div><label class="filter-control">Harga maksimal <select id="priceFilter"><option value="all">Semua harga</option><option value="75000">≤ Rp75.000</option><option value="100000">≤ Rp100.000</option><option value="150000">≤ Rp150.000</option></select></label></div>
+        <div class="court-grid" id="courtGrid"></div>
+      </section>
+
+      <section class="page" id="page-booking">
+        <div class="welcome-row"><div><div class="eyebrow">RESERVATION</div><h1>Booking Lapangan</h1><p class="muted">Lengkapi informasi untuk membuat pemesanan baru.</p></div></div>
+        <div class="booking-layout">
+          <form class="panel booking-form" id="bookingForm" novalidate>
+            <div class="form-section"><div class="section-title"><span class="step-number">01</span><div><h2>Identitas Pemesan</h2><p>Masukkan informasi kontak pelanggan.</p></div></div>
+              <div class="field-grid"><label class="field full">Nama lengkap <span>*</span><input id="customerName" type="text" maxlength="70" placeholder="Contoh: Muhammad Rizky" required></label><label class="field">Nomor WhatsApp <span>*</span><input id="customerPhone" type="tel" inputmode="numeric" placeholder="08xxxxxxxxxx" required></label><label class="field">Email <small>(opsional)</small><input id="customerEmail" type="email" placeholder="nama@email.com"></label></div>
+            </div>
+            <div class="form-section"><div class="section-title"><span class="step-number">02</span><div><h2>Detail Pemesanan</h2><p>Tentukan olahraga, lapangan, dan waktu bermain.</p></div></div>
+              <div class="field-grid"><label class="field">Jenis olahraga <span>*</span><select id="sportType" required><option value="">Pilih olahraga</option><option>Futsal</option><option>Badminton</option></select></label><label class="field">Pilih lapangan <span>*</span><select id="courtId" required disabled><option value="">Pilih jenis olahraga dahulu</option></select></label><label class="field">Tanggal <span>*</span><input id="bookingDate" type="date" required></label><label class="field">Jam mulai <span>*</span><select id="startTime" required><option value="">Pilih jam mulai</option></select></label><label class="field">Durasi <span>*</span><select id="duration" required><option value="1">1 jam</option><option value="2">2 jam</option><option value="3">3 jam</option><option value="4">4 jam</option></select></label><label class="field">Jam selesai<input id="endTime" type="text" readonly placeholder="Otomatis"></label><label class="field full">Catatan <small>(opsional)</small><textarea id="bookingNote" rows="3" maxlength="250" placeholder="Tambahkan catatan jika diperlukan..."></textarea></label></div>
+            </div>
+            <div class="form-actions"><button type="reset" class="btn btn-light">Reset Form</button><button type="submit" class="btn btn-primary">Periksa & Konfirmasi →</button></div>
+          </form>
+          <aside class="booking-aside"><div class="panel price-panel"><div class="price-heading"><span>ESTIMASI BIAYA</span><span class="price-icon">↗</span></div><h2 id="priceTotal">Rp0</h2><p class="muted">Rincian biaya pemesanan</p><div class="price-line"><span>Harga per jam</span><b id="priceHourly">Rp0</b></div><div class="price-line"><span>Durasi</span><b id="priceDuration">0 jam</b></div><div class="price-line"><span>Subtotal</span><b id="priceSubtotal">Rp0</b></div><div class="price-line"><span>Biaya tambahan</span><b>Rp0</b></div><div class="price-total"><span>Total pembayaran</span><strong id="priceGrand">Rp0</strong></div><div class="info-note">ⓘ Pembayaran pada aplikasi ini merupakan simulasi. Tidak ada uang sungguhan yang ditransfer.</div></div><div class="panel policy-panel"><h3>Informasi Booking</h3><ul><li>Booking baru berstatus menunggu pembayaran.</li><li>Slot hanya dikunci setelah booking dibuat.</li><li>Pembatalan dapat dilakukan sebelum waktu bermain dimulai.</li><li>Jam operasional mengikuti lapangan pilihan.</li></ul></div></aside>
+        </div>
+      </section>
+
+      <section class="page" id="page-schedule">
+        <div class="welcome-row"><div><div class="eyebrow">AVAILABILITY</div><h1>Jadwal Lapangan</h1><p class="muted">Periksa ketersediaan lapangan berdasarkan tanggal.</p></div></div>
+        <div class="panel schedule-panel"><div class="schedule-controls"><label class="field">Tanggal<input type="date" id="scheduleDate"></label><label class="field">Lapangan<select id="scheduleCourt"><option value="all">Semua lapangan</option></select></label><div class="schedule-legend"><span><i class="legend-dot dot-free"></i>Tersedia</span><span><i class="legend-dot dot-booked"></i>Terbooking</span></div></div><div id="scheduleGrid" class="schedule-grid"></div></div>
+      </section>
+
+      <section class="page" id="page-bookings">
+        <div class="welcome-row"><div><div class="eyebrow">RESERVATION DATA</div><h1>Daftar Booking</h1><p class="muted">Cari, filter, dan kelola seluruh pemesanan.</p></div><button class="btn btn-primary" data-page="booking">＋ Booking Baru</button></div>
+        <div class="panel"><div class="booking-filters"><input id="searchBooking" type="search" placeholder="Cari nama atau ID booking..."><input id="filterDate" type="date" aria-label="Filter tanggal"><select id="filterSport"><option value="all">Semua olahraga</option><option>Futsal</option><option>Badminton</option></select><select id="filterStatus"><option value="all">Semua status</option><option>Menunggu Pembayaran</option><option>Dikonfirmasi</option><option>Selesai</option><option>Dibatalkan</option></select><select id="filterPayment"><option value="all">Semua pembayaran</option><option>Belum Dibayar</option><option>Lunas</option><option>Dibatalkan</option></select></div><div class="table-wrap"><table><thead><tr><th>ID BOOKING</th><th>PEMESAN</th><th>LAPANGAN</th><th>JADWAL</th><th>TOTAL</th><th>STATUS</th><th>AKSI</th></tr></thead><tbody id="bookingRows"></tbody></table></div><div class="table-foot" id="bookingCount"></div></div>
+      </section>
+
+      <section class="page" id="page-transactions">
+        <div class="welcome-row"><div><div class="eyebrow">PAYMENT MANAGEMENT</div><h1>Riwayat Transaksi</h1><p class="muted">Pantau tagihan dan simulasi pembayaran booking.</p></div></div>
+        <div class="stats-grid compact-stats"><article class="stat-card"><div class="stat-top"><span>Total Transaksi</span><span class="stat-icon blue">▤</span></div><strong id="transactionCount">0</strong></article><article class="stat-card"><div class="stat-top"><span>Sudah Lunas</span><span class="stat-icon green">✓</span></div><strong id="paidCount">0</strong></article><article class="stat-card"><div class="stat-top"><span>Belum Dibayar</span><span class="stat-icon orange">⌛</span></div><strong id="unpaidCount">0</strong></article><article class="stat-card"><div class="stat-top"><span>Nilai Pembayaran</span><span class="stat-icon purple">↗</span></div><strong id="paidValue">Rp0</strong></article></div>
+        <div class="panel"><div class="panel-heading"><div><h2>Semua Transaksi</h2><p class="muted">Status pembayaran diperbarui dari tindakan simulasi.</p></div></div><div class="table-wrap"><table><thead><tr><th>ID TRANSAKSI</th><th>ID BOOKING</th><th>PEMESAN</th><th>TANGGAL</th><th>JUMLAH</th><th>STATUS</th><th>AKSI</th></tr></thead><tbody id="transactionRows"></tbody></table></div></div>
+      </section>
+
+      <section class="page" id="page-statistics">
+        <div class="welcome-row"><div><div class="eyebrow">PERFORMANCE</div><h1>Statistik</h1><p class="muted">Ringkasan performa pemesanan SPORTIFY.</p></div></div>
+        <div class="stats-grid"><article class="stat-card"><div class="stat-top"><span>Total Booking</span><span class="stat-icon blue">▣</span></div><strong id="analyticsTotal">0</strong></article><article class="stat-card"><div class="stat-top"><span>Futsal</span><span class="stat-icon green">⚽</span></div><strong id="analyticsFutsal">0</strong></article><article class="stat-card"><div class="stat-top"><span>Badminton</span><span class="stat-icon orange">⌁</span></div><strong id="analyticsBadminton">0</strong></article><article class="stat-card"><div class="stat-top"><span>Pendapatan Lunas</span><span class="stat-icon purple">↗</span></div><strong id="analyticsRevenue">Rp0</strong></article></div>
+        <div class="panel"><div class="panel-heading"><div><h2>Komposisi Pemesanan</h2><p class="muted">Perbandingan booking futsal dan badminton.</p></div></div><div id="sportChart" class="bar-chart"></div></div>
+        <div class="panel activity-panel"><div class="panel-heading"><div><h2>Aktivitas Terbaru</h2><p class="muted">Catatan perubahan di aplikasi.</p></div></div><div id="activityList"></div></div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="welcome-row"><div><div class="eyebrow">PREFERENCES</div><h1>Pengaturan</h1><p class="muted">Informasi sistem dan pengelolaan data lokal.</p></div></div>
+        <div class="settings-grid"><article class="panel"><h2>Informasi Aplikasi</h2><p class="muted">SPORTIFY — Court Booking Management System</p><div class="setting-row"><span>Versi aplikasi</span><b>1.0.0</b></div><div class="setting-row"><span>Penyimpanan</span><b>Browser LocalStorage</b></div><div class="setting-row"><span>Mode</span><b>Simulasi satu perangkat</b></div><div class="info-note">Data tersimpan pada browser/perangkat ini. Data tidak otomatis tersinkronisasi ke perangkat lain.</div></article><article class="panel danger-panel"><h2>Zona Pengelolaan Data</h2><p class="muted">Tindakan berikut memengaruhi data yang tersimpan di browser ini.</p><button class="btn btn-danger" id="resetDemo">Pulihkan Data Demo</button><button class="btn btn-outline-danger" id="clearAll">Hapus Seluruh Data</button><small>Penghapusan data tidak dapat dibatalkan. Pastikan Anda memahami konsekuensinya.</small></article></div>
+      </section>
+      <footer class="footer">© 2026 SPORTIFY <span>Book Your Court, Play Your Best.</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Tutup">×</button><div id="modalContent"></div></div></div>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+</body>
+</html>
